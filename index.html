@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Συλλογή σελίδων</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Συλλογή σελίδων">
+<meta property="og:description" content="Μια επιλογή από εφαρμογές και προσομοιώσεις.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314202b'/%3E%3Cpath fill='%23f7c548' d='M7 7h8v8H7z'/%3E%3Cpath fill='%238fc9f2' d='M17 7h8v8h-8z'/%3E%3Cpath fill='%23a5dfb9' d='M7 17h8v8H7z'/%3E%3Cpath fill='%23ff9b80' d='M17 17h8v8h-8z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#14202b;--top:#14202b;--tile:#fff;--c0:#f7c548;--c1:#8fc9f2;--c2:#ff9b80;--c3:#a5dfb9;--c4:#cfbcf3;--c5:#e8d7b8}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0c141b;--ink:#f3f6f8;--top:#05090d;--tile:#eef2f5;--c0:#6b4d05;--c1:#164a70;--c2:#7a2f1c;--c3:#1d5735;--c4:#47317a;--c5:#54452a}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Manrope,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.in{max-width:1240px;margin:auto;padding-left:max(16px,4vw);padding-right:max(16px,4vw)}
+header{background:var(--top);color:#fff;padding:26px 0}
+h1,h2{margin:0;font-weight:800;line-height:1.08;overflow-wrap:anywhere}
+h1{font-size:clamp(32px,5vw,46px)}
+#note{margin:10px 0 0;max-width:65ch;white-space:pre-line}
+#note:empty{display:none}
+section{padding:22px 0 26px}
+h2{font-size:26px;margin-bottom:16px}
+ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:18px 12px;list-style:none;margin:0;padding:0}
+@media(min-width:700px){ul{grid-template-columns:repeat(auto-fill,140px);gap:22px 18px;margin-left:-28px}}
+a{display:grid;justify-items:center;gap:6px;text-align:center;color:inherit;text-decoration:none;font-weight:700;font-size:15px;line-height:1.25;border-radius:18px}
+a small{font-weight:500;font-size:13px;overflow-wrap:anywhere}
+.ico{width:84px;height:84px;border-radius:20px;background:var(--tile);color:#14202b;display:grid;place-items:center;font-size:42px;line-height:1;overflow:hidden;box-shadow:0 2px 0 #0000001f}
+.ico img{width:100%;height:100%}.ico b{font-size:34px}
+:focus-visible{outline:3px solid #2f7de1;outline-offset:2px}
+#msg{padding-top:36px;padding-bottom:36px;font-size:18px}
+</style>
+</head>
+<body>
+<header><div class="in"><h1 id="name">Συλλογή σελίδων</h1><p id="note"></p></div></header>
+<main id="bands"></main>
+<p id="msg" class="in" role="status">Άνοιξε το link που σου έστειλαν ολόκληρο, για να δεις τη συλλογή.</p>
+<script>
+{
+const $=id=>{const e=document.getElementById(id);if(!e)throw new Error('Λείπει το στοιχείο #'+id);return e};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+/* Ίδια λίστα, με την ίδια σειρά, στο πάνελ (SHORT). Νέες διευθύνσεις μόνο στο τέλος: αλλιώς χαλάνε τα link που έχουν ήδη σταλεί. */
+const SHORT=['https://chalkia.github.io/','https://conchalk.sites.sch.gr/store/sims/','https://claude.ai/artifact/'];
+function decode(h){
+  const b=atob(h.replace(/-/g,'+').replace(/_/g,'/'));
+  return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(b,c=>c.charCodeAt(0))));
+}
+function address(s){
+  s=String(s);const m=/^~(\d)/.exec(s);if(m){if(!SHORT[m[1]])return null;s=SHORT[m[1]]+s.slice(2)}
+  try{const u=new URL(s);return /^https?:$/.test(u.protocol)?u:null}catch(e){console.warn('Άκυρη διεύθυνση',s,e);return null}
+}
+function icon(box,name,ic,img){
+  box.textContent='';
+  if(/^[\w-]+$/.test(img||'')){const i=el('img');i.alt='';i.onerror=()=>{console.warn('Λείπει το εικονίδιο',img);icon(box,name,ic,'')};i.src='icons/'+img+'.png';box.append(i);return}
+  const t=String(ic||name||'?').trim();
+  let pic=false;try{pic=new RegExp('\\p{Extended_Pictographic}','u').test(t)}catch(e){pic=!!ic;console.warn(e)} // παλιοί browsers
+  if(ic&&pic)box.append(document.createTextNode(t));else box.append(el('b','',ic?t.slice(0,3):t.slice(0,1).toUpperCase()));
+}
+function show(){
+  const h=location.hash.slice(1),box=$('bands');box.textContent='';$('note').textContent='';$('msg').hidden=false;
+  if(!h)return;
+  let d;
+  try{d=decode(h);if(d[0]!==1||!Array.isArray(d[3]))throw new Error('άγνωστη μορφή')}
+  catch(e){console.error(e);$('msg').textContent='Το link δεν είναι ολόκληρο. Ζήτησε να σου το στείλουν ξανά.';return}
+  $('name').textContent=document.title=String(d[1]||'Συλλογή σελίδων');$('note').textContent=String(d[2]||'');
+  let n=0;
+  for(const [cat,color,links] of d[3]){
+    const s=el('section'),w=el('div','in'),ul=el('ul');s.style.background='var(--c'+(Number.isInteger(color)&&color>=0&&color<6?color:0)+')';
+    w.append(el('h2','',cat),ul);s.append(w);
+    for(const [name,url,ic,img] of links){
+      const u=address(url);if(!u)continue;n++;
+      const li=el('li'),a=el('a'),b=el('span','ico');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';
+      icon(b,name,ic,img);a.append(b,el('span','',name),el('small','',u.hostname));li.append(a);ul.append(li);
+    }
+    box.append(s);
+  }
+  $('msg').hidden=n>0;if(!n)$('msg').textContent='Η συλλογή είναι άδεια.';
+}
+addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>
