@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Σχολικά βιβλία Φυσικής</title>
+<meta name="description" content="Τα σχολικά βιβλία Φυσικής Γυμνασίου και Γενικού Λυκείου, με σύνδεσμο στην επίσημη πηγή τους.">
+<meta name="author" content="Κωστής Χαλκιαδάκης">
+<meta property="og:title" content="Σχολικά βιβλία Φυσικής">
+<meta property="og:description" content="Γυμνάσιο και Γενικό Λύκειο: βιβλία μαθητή, εργαστηριακοί οδηγοί, βιβλία καθηγητή.">
+<link rel="icon" href="../icons/vivlia.png" type="image/png">
+<link rel="apple-touch-icon" href="../icons/vivlia.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--alt:#e3ecfd;--ink:#101b3b;--top:#1c3fa8;--plank:#1c3fa8;--line:#101b3b33;--act:#1c3fa8;--actink:#fff}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0b1126;--alt:#131c3c;--ink:#eef2ff;--top:#142c78;--plank:#5b80ec;--line:#ffffff40;--act:#ffcf33;--actink:#101b3b}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Manrope,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.in{max-width:1240px;margin:auto;padding-left:max(16px,4vw);padding-right:max(16px,4vw)}
+h1,h2,h3{margin:0;font-weight:800;line-height:1.1}
+button,input{font:inherit;font-size:16px;min-height:44px;border-radius:10px}
+button{cursor:pointer;border:1px solid var(--line);background:transparent;color:inherit;padding:0 14px;font-weight:700}
+:focus-visible{outline:3px solid #ff9d2e;outline-offset:2px}
+[hidden]{display:none!important}
+header.top{background:var(--top);color:#fff;padding:26px 0 24px}
+h1{font-size:clamp(32px,5vw,48px)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tools input{flex:1 1 220px;border:0;padding:0 14px;background:#fff;color:#101b3b}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border-color:#ffffff80}
+.chips button[aria-pressed=true]{background:#ffcf33;color:#101b3b;border-color:#ffcf33}
+#only{background:#ffcf33;color:#101b3b;padding:10px 0}
+#only .in{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-weight:700}
+#only button{border-color:#101b3b66}
+#msg{padding-top:36px;padding-bottom:36px;font-size:18px}
+section{padding:28px 0 34px}
+section:nth-child(even){background:var(--alt)}
+.hd{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:end;margin-bottom:20px}
+.hd div{flex:1 1 300px}
+h2{font-size:clamp(24px,3.4vw,32px)}
+.hd p{margin:6px 0 0}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:26px 0}
+@media(min-width:700px){ul{grid-template-columns:repeat(auto-fill,180px)}}
+li{display:flex;flex-direction:column}
+.shelf{display:grid;place-items:end center;height:196px;border-bottom:9px solid var(--plank);padding:0 10px}
+.cov{display:block;border-radius:3px 6px 6px 3px;box-shadow:4px 0 0 #0000001a;transition:transform .15s;overflow:hidden;background:#fff}
+.shelf a{display:block;color:inherit;text-decoration:none}
+.shelf a:hover .cov{transform:translateY(-6px)}
+img.cov{max-height:184px;max-width:100%;height:auto;width:auto}
+.draw{width:130px;height:180px;color:#fff;padding:12px 10px 10px 16px;display:flex;flex-direction:column;position:relative}
+.draw::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:#00000030}
+.draw b{font-size:22px;line-height:1}.draw big{font-size:54px;font-weight:800;line-height:1;margin-top:auto}
+.draw i{font-style:normal;font-weight:700;font-size:14px}
+.draw svg{position:absolute;right:8px;top:38px;width:54px;height:36px;opacity:.6}
+.draw small{font-size:13px;line-height:1.15;margin-top:8px;font-weight:700}
+.tx{padding:10px 12px 0 4px}
+h3{font-size:16px;line-height:1.25}
+.tx p{margin:2px 0 0;font-size:15px}
+.go{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.go a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);color:inherit;text-decoration:none;font-weight:700;font-size:15px}
+.go a.main{background:var(--act);color:var(--actink);border-color:var(--act)}
+footer{padding:28px 0 40px;font-size:14px;border-top:1px solid var(--line)}
+footer p{margin:0 0 6px;max-width:80ch}footer a{color:inherit}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+<h1>Σχολικά βιβλία Φυσικής</h1>
+<div class="tools"><input id="q" type="search" placeholder="Ψάξε τάξη, τίτλο ή εκδότη" aria-label="Ψάξε βιβλίο" autocomplete="off"><div class="chips" id="chips" role="group" aria-label="Τάξη"></div></div>
+</div></header>
+<div id="only" hidden><div class="in"><span>Βλέπεις μόνο μία κατηγορία.</span><button id="all">Δες όλα τα βιβλία</button></div></div>
+<p id="msg" class="in" role="status">Φορτώνω τα βιβλία…</p>
+<main id="cats"></main>
+<footer><div class="in">
+<p>© 2026 <strong>Κωστής Χαλκιαδάκης</strong> για τη σελίδα. Δημιουργήθηκε με τη βοήθεια ΑΙ. Άδεια <a href="https://creativecommons.org/licenses/by/4.0/deed.el" target="_blank" rel="license noopener">Creative Commons Αναφορά Δημιουργού 4.0 Διεθνές (CC BY 4.0)</a>.</p>
+<p>Τα βιβλία δεν φιλοξενούνται εδώ. Ανοίγουν στις επίσημες σελίδες του ΙΤΥΕ «Διόφαντος»: <a href="https://ebooksdl.cti.gr/" target="_blank" rel="noopener">Ψηφιακή Βιβλιοθήκη «Μελίσπη»</a> και <a href="https://ebooks.edu.gr/" target="_blank" rel="noopener">Φωτόδεντρο, Διαδραστικά Σχολικά Βιβλία</a>. Τα δικαιώματα και οι όροι χρήσης είναι των δικαιούχων τους. Τα εξώφυλλα των νέων βιβλίων είναι δικά μας σχέδια και όχι τα πραγματικά.</p>
+</div></footer>
+<script>
+{
+const $=id=>{const e=document.getElementById(id);if(!e)throw new Error('Λείπει το στοιχείο #'+id);return e};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const plain=s=>String(s==null?'':s).normalize('NFD').replace(/[\u0300-\u036f΄']/g,'').toLowerCase(); // η αναζήτηση αγνοεί τόνους
+const safe=u=>/^https:\/\//.test(u||'')?u:'';
+const TINT={'Εκδόσεις Πατάκη':'#b3261e','Εκδόσεις Πουκαμισάς':'#0e6b6b','Εκδόσεις ΡΟΠΗ':'#7a3e9d','ΕΛΛΗΝΟΕΚΔΟΤΙΚΗ':'#b35400'};
+/* σχέδια ανά τάξη: εκκρεμές, κύμα, κύκλωμα */
+const ART={'Α':'<path d="M10 4H70M40 4 58 36"/><circle cx="60" cy="40" r="8" fill="#fff"/>','Β':'<path d="M0 25q10-34 20 0t20 0 20 0 20 0"/>','Γ':'<path d="M8 42V10h20M36 10h36v32H8M28 2v16M36-2v24" />'};
+let data=null,cls='',only='';
+function drawn(b){ // εξώφυλλο δικό μας: οι όροι της «Μελίσπης» δεν επιτρέπουν να αντιγράφουμε τα πραγματικά
+  const c=el('span','cov draw'),w=String(b.class).split(' '),L=w[0].replace(/[^Α-Ω]/g,'');c.style.background=TINT[b.publisher]||'#1c3fa8';
+  const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 -4 80 56');s.setAttribute('fill','none');s.setAttribute('stroke','#fff');s.setAttribute('stroke-width','4');s.innerHTML=ART[L]||'';
+  c.append(el('b','','Φυσική'),s,el('big','',w[0]),el('i','',w.slice(1).join(' ')),el('small','',b.publisher||b.title));return c;
+}
+function card(b){
+  const li=el('li'),sh=el('div','shelf'),a=el('a'),tx=el('div','tx'),go=el('div','go'),mel=/^https:\/\/ebooksdl\.cti\.gr\//.test(b.url),nm=b.title+', '+b.class+(b.publisher?', '+b.publisher:'');
+  a.href=safe(b.url);a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Άνοιγμα: '+nm+(mel?', στη Μελίσπη':''));
+  if(safe(b.cover)){const i=el('img','cov');i.alt='';i.loading='lazy';i.referrerPolicy='no-referrer';i.onerror=()=>{console.warn('Δεν φορτώθηκε το εξώφυλλο',b.cover);i.replaceWith(drawn(b))};i.src=b.cover;a.append(i)}else a.append(drawn(b));
+  sh.append(a);tx.append(el('h3','',b.title),el('p','',b.class));if(b.publisher)tx.append(el('p','',b.publisher));
+  const link=(u,t,c)=>{if(!safe(u))return;const x=el('a',c,t);x.href=u;x.target='_blank';x.rel='noopener';x.setAttribute('aria-label',t+': '+nm);go.append(x)};
+  link(b.url,mel?'Στη Μελίσπη':'PDF','main');link(b.interactive,'Διαδραστικό');link(b.html,'HTML');
+  tx.append(go);li.append(sh,tx);return li;
+}
+function draw(){
+  const q=plain($('q').value.trim()).split(/\s+/).filter(Boolean),box=$('cats');box.textContent='';let n=0;
+  for(const c of data.categories){
+    if(only&&c.id!==only)continue;
+    const bs=data.books.filter(b=>b.category===c.id&&(!cls||b.class===cls)&&q.every(w=>plain([b.title,b.class,b.publisher,c.name].join(' ')).includes(w)));
+    if(!bs.length)continue;n+=bs.length;
+    const s=el('section'),w=el('div','in'),hd=el('div','hd'),t=el('div'),cp=el('button','','Αντιγραφή link'),ul=el('ul');
+    t.append(el('h2','',c.name));if(c.note)t.append(el('p','',c.note));
+    cp.setAttribute('aria-label','Αντιγραφή link για: '+c.name);
+    cp.onclick=async()=>{const u=location.href.split('#')[0]+'#'+c.id;try{await navigator.clipboard.writeText(u);cp.textContent='Αντιγράφηκε'}catch(e){console.warn(e);location.hash=c.id;cp.textContent='Αντέγραψέ το από τη γραμμή διεύθυνσης'}setTimeout(()=>{cp.textContent='Αντιγραφή link'},3000)};
+    hd.append(t,cp);bs.forEach(b=>ul.append(card(b)));w.append(hd,ul);s.append(w);box.append(s);
+  }
+  $('only').hidden=!only;$('msg').hidden=n>0;if(!n)$('msg').textContent='Δεν βρέθηκε βιβλίο με αυτά τα κριτήρια.';
+  for(const b of $('chips').children)b.setAttribute('aria-pressed',String(b.dataset.c===cls));
+}
+function route(){let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){console.warn(e)}only=data.categories.some(c=>c.id===h)?h:'';draw()}
+$('q').oninput=()=>{if(data)draw()};
+$('all').onclick=()=>{history.replaceState(null,'',location.pathname);route()};
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b&&data){cls=b.dataset.c;draw()}};
+addEventListener('hashchange',()=>{if(data)route()});
+(async()=>{
+  try{
+    const r=await fetch('books.json',{cache:'no-cache'});if(!r.ok)throw new Error('HTTP '+r.status);
+    const d=await r.json(),lost=d.books.filter(b=>!d.categories.some(c=>c.id===b.category));
+    if(lost.length){console.error('Βιβλία με άγνωστη κατηγορία',lost);d.categories.push({id:'alla',name:'Χωρίς κατηγορία'});lost.forEach(b=>{b.category='alla'})}
+    data=d;
+    for(const c of ['',...new Set(d.books.map(b=>b.class))]){const b=el('button','',c||'Όλες οι τάξεις');b.dataset.c=c;$('chips').append(b)}
+    route();
+  }catch(e){console.error(e);$('msg').textContent='Τα βιβλία δεν φορτώθηκαν. Άνοιξε ξανά τη σελίδα.'}
+})();
+}
+</script>
+</body>
+</html>
