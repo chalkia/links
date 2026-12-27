@@ -41,7 +41,7 @@ h2{font-size:clamp(24px,3.4vw,32px)}
 .hd p{margin:6px 0 0}
 ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:26px 0}
 @media(min-width:700px){ul{grid-template-columns:repeat(auto-fill,180px)}}
-li{display:flex;flex-direction:column}
+#cats li{display:flex;flex-direction:column}
 .shelf{display:grid;place-items:end center;height:196px;border-bottom:9px solid var(--plank);padding:0 10px}
 .cov{display:block;border-radius:3px 6px 6px 3px;box-shadow:4px 0 0 #0000001a;transition:transform .15s;overflow:hidden;background:#fff}
 .shelf a{display:block;color:inherit;text-decoration:none}
@@ -52,13 +52,40 @@ img.cov{max-height:184px;max-width:100%;height:auto;width:auto}
 .draw b{font-size:22px;line-height:1}.draw big{font-size:54px;font-weight:800;line-height:1;margin-top:auto}
 .draw i{font-style:normal;font-weight:700;font-size:14px}
 .draw svg{position:absolute;right:8px;top:38px;width:54px;height:36px;opacity:.6}
-.draw small{font-size:13px;line-height:1.15;margin-top:8px;font-weight:700}
+.draw small{font-size:12px;letter-spacing:-.03em;line-height:1.15;margin-top:8px;font-weight:700}
 .tx{padding:10px 12px 0 4px}
 h3{font-size:16px;line-height:1.25}
 .tx p{margin:2px 0 0;font-size:15px}
 .go{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .go a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);color:inherit;text-decoration:none;font-weight:700;font-size:15px}
 .go a.main{background:var(--act);color:var(--actink);border-color:var(--act)}
+#own{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-bottom:18px}
+#own a,#own button{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #ffffff80;border-radius:10px;color:#fff;text-decoration:none;font-weight:700}
+#own button[aria-pressed=true]{background:#ffcf33;color:#101b3b;border-color:#ffcf33}
+#bar{background:#fff3c9;color:#101b3b;border-bottom:2px solid #101b3b;padding:10px 0}
+#bar .in{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+#bar p{margin:0;flex:1 1 260px;font-size:15px}
+#bar button{border-color:#101b3b66}
+@media(min-width:700px){#bar{position:sticky;top:0;z-index:2}section{scroll-margin-top:80px}}
+.pri,#bar .pri{background:#1c3fa8;color:#fff;border-color:#1c3fa8}
+button:disabled{opacity:.45;cursor:not-allowed}
+.ed{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tx .ed{gap:4px;margin-right:-8px}.tx .ed button{min-width:42px;padding:0 8px}
+.hd .ed{flex:0 1 auto;margin:0}
+.ed button{min-width:44px;background:#fff3c9;color:#101b3b;border-color:#101b3b66;padding:0 10px;font-size:15px}
+dialog{border:0;border-radius:14px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--bg);color:var(--ink);box-shadow:0 12px 50px #0008}
+dialog::backdrop{background:#0009}
+dialog form,dialog .bx{padding:22px;display:grid;gap:12px}
+dialog h2{font-size:24px}
+dialog label{display:grid;gap:4px;font-weight:700;font-size:15px}
+dialog label span{font-weight:500}
+dialog input,dialog select{width:100%;font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--alt);color:inherit;padding:0 12px}
+dialog p,dialog ol{margin:0}dialog ol{padding-left:22px;display:grid;gap:10px}
+.two{display:grid;gap:12px}@media(min-width:520px){.two{grid-template-columns:1fr 1fr}}
+.err{color:#b3261e;font-weight:700}.err:empty{display:none}
+@media(prefers-color-scheme:dark){.err{color:#ff9c92}}
+.act{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.act .del{margin-right:auto}
+.lnk{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:700}
 footer{padding:28px 0 40px;font-size:14px;border-top:1px solid var(--line)}
 footer p{margin:0 0 6px;max-width:80ch}footer a{color:inherit}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -66,9 +93,11 @@ footer p{margin:0 0 6px;max-width:80ch}footer a{color:inherit}
 </head>
 <body>
 <header class="top"><div class="in">
+<div id="own" hidden><a href="https://claude.ai/artifact/FCM4Bypy4LKjNkRXPYeL3B">← Οι σελίδες μου</a><button type="button" id="edit" aria-pressed="false">Επεξεργασία</button></div>
 <h1>Σχολικά βιβλία Φυσικής</h1>
 <div class="tools"><input id="q" type="search" placeholder="Ψάξε τάξη, τίτλο ή εκδότη" aria-label="Ψάξε βιβλίο" autocomplete="off"><div class="chips" id="chips" role="group" aria-label="Τάξη"></div></div>
 </div></header>
+<div id="bar" hidden><div class="in"><p id="state" role="status"></p><button type="button" id="addB">Νέο βιβλίο</button><button type="button" id="addC">Νέα κατηγορία</button><button type="button" id="undo">Απόρριψη αλλαγών</button><button type="button" id="pub" class="pri">Δημοσίευση</button></div></div>
 <div id="only" hidden><div class="in"><span>Βλέπεις μόνο μία κατηγορία.</span><button id="all">Δες όλα τα βιβλία</button></div></div>
 <p id="msg" class="in" role="status">Φορτώνω τα βιβλία…</p>
 <main id="cats"></main>
@@ -76,6 +105,44 @@ footer p{margin:0 0 6px;max-width:80ch}footer a{color:inherit}
 <p>© 2026 <strong>Κωστής Χαλκιαδάκης</strong> για τη σελίδα. Δημιουργήθηκε με τη βοήθεια ΑΙ. Άδεια <a href="https://creativecommons.org/licenses/by/4.0/deed.el" target="_blank" rel="license noopener">Creative Commons Αναφορά Δημιουργού 4.0 Διεθνές (CC BY 4.0)</a>.</p>
 <p>Τα βιβλία δεν φιλοξενούνται εδώ. Ανοίγουν στις επίσημες σελίδες του ΙΤΥΕ «Διόφαντος»: <a href="https://ebooksdl.cti.gr/" target="_blank" rel="noopener">Ψηφιακή Βιβλιοθήκη «Μελίσπη»</a> και <a href="https://ebooks.edu.gr/" target="_blank" rel="noopener">Φωτόδεντρο, Διαδραστικά Σχολικά Βιβλία</a>. Τα δικαιώματα και οι όροι χρήσης είναι των δικαιούχων τους. Τα εξώφυλλα των νέων βιβλίων είναι δικά μας σχέδια και όχι τα πραγματικά.</p>
 </div></footer>
+<dialog id="dB" aria-labelledby="bT"><form id="fB" novalidate>
+<h2 id="bT"></h2>
+<label>Κατηγορία<select id="bCat"></select></label>
+<div class="two"><label>Τάξη<input id="bClass" list="classes" autocomplete="off"></label><label>Εκδότης (αν υπάρχει)<input id="bPub" list="pubs" autocomplete="off"></label></div>
+<datalist id="classes"></datalist><datalist id="pubs"></datalist>
+<label>Τίτλος<input id="bTitle" autocomplete="off"></label>
+<label>Διεύθυνση βιβλίου<input id="bUrl" type="url" placeholder="https://" autocomplete="off"></label>
+<label>Διεύθυνση διαδραστικού (προαιρετικά)<input id="bInt" type="url" placeholder="https://" autocomplete="off"></label>
+<label>Διεύθυνση HTML (προαιρετικά)<input id="bHtml" type="url" placeholder="https://" autocomplete="off"></label>
+<label>Διεύθυνση εικόνας εξωφύλλου (προαιρετικά)<input id="bCover" type="url" placeholder="https://" autocomplete="off"><span>Αν μείνει κενό, σχεδιάζεται εξώφυλλο. Για βιβλία της «Μελίσπης» άφησέ το κενό: οι όροι της δεν επιτρέπουν τα δικά της.</span></label>
+<p class="err" id="bErr" role="alert"></p>
+<div class="act"><button type="button" class="del" id="bDel">Διαγραφή</button><button type="button" data-close>Άκυρο</button><button class="pri">Αποθήκευση</button></div>
+</form></dialog>
+<dialog id="dC" aria-labelledby="cT"><form id="fC" novalidate>
+<h2 id="cT"></h2>
+<label>Όνομα<input id="cName" autocomplete="off"></label>
+<label>Σημείωση κάτω από το όνομα (προαιρετικά)<input id="cNote" autocomplete="off"></label>
+<p id="cWhy"></p>
+<p class="err" id="cErr" role="alert"></p>
+<div class="act"><button type="button" class="del" id="cDel">Διαγραφή</button><button type="button" data-close>Άκυρο</button><button class="pri">Αποθήκευση</button></div>
+</form></dialog>
+<dialog id="dP" aria-labelledby="pT"><div class="bx">
+<h2 id="pT">Δημοσίευση αλλαγών</h2>
+<p class="err" id="pWarn"></p>
+<ol>
+<li>Αντίγραψε τη νέα λίστα.<br><button type="button" id="pCopy" class="pri" style="margin-top:6px">Αντιγραφή λίστας</button></li>
+<li>Άνοιξε το αρχείο στο GitHub, με τον λογαριασμό σου.<br><a class="lnk" href="https://github.com/chalkia/links/edit/main/vivlia/books.json" target="_blank" rel="noopener">Άνοιγμα books.json στο GitHub</a></li>
+<li>Κάνε κλικ μέσα στο κείμενο. Πάτησε Ctrl+A και μετά Ctrl+V.</li>
+<li>Πάτησε «Commit changes» δύο φορές.</li>
+</ol>
+<p>Σε ένα με δύο λεπτά οι αλλαγές φαίνονται σε όλους. Ξαναφόρτωσε τότε τη σελίδα.</p>
+<div class="act"><button type="button" class="del" id="pFile">Κατέβασμα αρχείου</button><button type="button" data-close>Κλείσιμο</button></div>
+</div></dialog>
+<dialog id="dU" aria-labelledby="uT"><div class="bx">
+<h2 id="uT">Απόρριψη αλλαγών;</h2>
+<p>Θα χαθούν όλες οι αλλαγές που δεν έχεις δημοσιεύσει. Η σελίδα γυρίζει στη δημοσιευμένη λίστα.</p>
+<div class="act"><button type="button" data-close>Άκυρο</button><button type="button" id="uYes" class="pri">Απόρριψη</button></div>
+</div></dialog>
 <script>
 {
 const $=id=>{const e=document.getElementById(id);if(!e)throw new Error('Λείπει το στοιχείο #'+id);return e};
@@ -85,35 +152,118 @@ const safe=u=>/^https:\/\//.test(u||'')?u:'';
 const TINT={'Εκδόσεις Πατάκη':'#b3261e','Εκδόσεις Πουκαμισάς':'#0e6b6b','Εκδόσεις ΡΟΠΗ':'#7a3e9d','ΕΛΛΗΝΟΕΚΔΟΤΙΚΗ':'#b35400'};
 /* σχέδια ανά τάξη: εκκρεμές, κύμα, κύκλωμα */
 const ART={'Α':'<path d="M10 4H70M40 4 58 36"/><circle cx="60" cy="40" r="8" fill="#fff"/>','Β':'<path d="M0 25q10-34 20 0t20 0 20 0 20 0"/>','Γ':'<path d="M8 42V10h20M36 10h36v32H8M28 2v16M36-2v24" />'};
-let data=null,cls='',only='';
+let data=null,cls='',only='',live='',base='',owner=false,editing=false;
 function drawn(b){ // εξώφυλλο δικό μας: οι όροι της «Μελίσπης» δεν επιτρέπουν να αντιγράφουμε τα πραγματικά
   const c=el('span','cov draw'),w=String(b.class).split(' '),L=w[0].replace(/[^Α-Ω]/g,'');c.style.background=TINT[b.publisher]||'#1c3fa8';
   const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 -4 80 56');s.setAttribute('fill','none');s.setAttribute('stroke','#fff');s.setAttribute('stroke-width','4');s.innerHTML=ART[L]||'';
-  c.append(el('b','','Φυσική'),s,el('big','',w[0]),el('i','',w.slice(1).join(' ')),el('small','',b.publisher||b.title));return c;
+  const w1=String(b.title).split(' ')[0];c.append(el('b','',w1.length<9?w1:'Φυσική'),s,el('big','',w[0]),el('i','',w.slice(1).join(' ')),el('small','',b.publisher||b.title));return c;
 }
-function card(b){
+function tool(t,label,key,fn,off){const x=el('button','',t);x.type='button';x.setAttribute('aria-label',label);x.dataset.k=key;x.disabled=!!off;x.onclick=fn;return x}
+function card(b,vis){
   const li=el('li'),sh=el('div','shelf'),a=el('a'),tx=el('div','tx'),go=el('div','go'),mel=/^https:\/\/ebooksdl\.cti\.gr\//.test(b.url),nm=b.title+', '+b.class+(b.publisher?', '+b.publisher:'');
   a.href=safe(b.url);a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Άνοιγμα: '+nm+(mel?', στη Μελίσπη':''));
   if(safe(b.cover)){const i=el('img','cov');i.alt='';i.loading='lazy';i.referrerPolicy='no-referrer';i.onerror=()=>{console.warn('Δεν φορτώθηκε το εξώφυλλο',b.cover);i.replaceWith(drawn(b))};i.src=b.cover;a.append(i)}else a.append(drawn(b));
   sh.append(a);tx.append(el('h3','',b.title),el('p','',b.class));if(b.publisher)tx.append(el('p','',b.publisher));
   const link=(u,t,c)=>{if(!safe(u))return;const x=el('a',c,t);x.href=u;x.target='_blank';x.rel='noopener';x.setAttribute('aria-label',t+': '+nm);go.append(x)};
   link(b.url,mel?'Στη Μελίσπη':'PDF','main');link(b.interactive,'Διαδραστικό');link(b.html,'HTML');
-  tx.append(go);li.append(sh,tx);return li;
+  tx.append(go);
+  if(editing){const e=el('div','ed'),i=vis.indexOf(b),k=data.books.indexOf(b);
+    e.append(tool('Αλλαγή','Αλλαγή: '+nm,'b'+k,()=>openBook(b)),tool('←','Μετακίνηση νωρίτερα: '+nm,'l'+k,()=>moveBook(b,vis[i-1],'l'),i<1),tool('→','Μετακίνηση αργότερα: '+nm,'r'+k,()=>moveBook(b,vis[i+1],'r'),i>vis.length-2));tx.append(e)}
+  li.append(sh,tx);return li;
 }
 function draw(){
-  const q=plain($('q').value.trim()).split(/\s+/).filter(Boolean),box=$('cats');box.textContent='';let n=0;
+  const q=plain($('q').value.trim()).split(/\s+/).filter(Boolean),box=$('cats');box.textContent='';let n=0,shown=0;
   for(const c of data.categories){
     if(only&&c.id!==only)continue;
     const bs=data.books.filter(b=>b.category===c.id&&(!cls||b.class===cls)&&q.every(w=>plain([b.title,b.class,b.publisher,c.name].join(' ')).includes(w)));
-    if(!bs.length)continue;n+=bs.length;
+    if(!bs.length&&!(editing&&!q.length&&!cls))continue;n+=bs.length;shown++;
     const s=el('section'),w=el('div','in'),hd=el('div','hd'),t=el('div'),cp=el('button','','Αντιγραφή link'),ul=el('ul');
     t.append(el('h2','',c.name));if(c.note)t.append(el('p','',c.note));
     cp.setAttribute('aria-label','Αντιγραφή link για: '+c.name);
     cp.onclick=async()=>{const u=location.href.split('#')[0]+'#'+c.id;try{await navigator.clipboard.writeText(u);cp.textContent='Αντιγράφηκε'}catch(e){console.warn(e);location.hash=c.id;cp.textContent='Αντέγραψέ το από τη γραμμή διεύθυνσης'}setTimeout(()=>{cp.textContent='Αντιγραφή link'},3000)};
-    hd.append(t,cp);bs.forEach(b=>ul.append(card(b)));w.append(hd,ul);s.append(w);box.append(s);
+    hd.append(t);
+    if(editing){const e=el('div','ed'),i=data.categories.indexOf(c);
+      e.append(tool('Νέο βιβλίο','Νέο βιβλίο στην κατηγορία: '+c.name,'n'+c.id,()=>openBook(null,c.id)),tool('Αλλαγή','Αλλαγή κατηγορίας: '+c.name,'c'+c.id,()=>openCat(c)),tool('↑','Μετακίνηση πάνω: '+c.name,'u'+c.id,()=>moveCat(i,-1),i<1),tool('↓','Μετακίνηση κάτω: '+c.name,'d'+c.id,()=>moveCat(i,1),i>data.categories.length-2));hd.append(e)}
+    else hd.append(cp);
+    bs.forEach(b=>ul.append(card(b,bs)));w.append(hd,ul);if(!bs.length)w.append(el('p','','Δεν έχει ακόμη βιβλία. Οι επισκέπτες δεν τη βλέπουν.'));s.append(w);box.append(s);
   }
-  $('only').hidden=!only;$('msg').hidden=n>0;if(!n)$('msg').textContent='Δεν βρέθηκε βιβλίο με αυτά τα κριτήρια.';
+  $('only').hidden=!only;$('msg').hidden=shown>0;if(!shown)$('msg').textContent='Δεν βρέθηκε βιβλίο με αυτά τα κριτήρια.';
+  bar();
   for(const b of $('chips').children)b.setAttribute('aria-pressed',String(b.dataset.c===cls));
+}
+/* ---- Επεξεργασία: οι αλλαγές μένουν ως πρόχειρο σε αυτόν τον browser, μέχρι να μπουν στο books.json στο GitHub ---- */
+const DRAFT='vivlia-proxeiro',OWNER='vivlia-idioktitis';
+const store={get(k){try{return localStorage.getItem(k)}catch(e){console.warn(e);return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){console.error(e);return false}},del(k){try{localStorage.removeItem(k)}catch(e){console.warn(e)}}};
+const norm=d=>JSON.stringify([d.categories.map(c=>[c.id,c.name,c.note||'']),d.books.map(b=>[b.category,b.class,b.title,b.publisher||'',b.url,b.interactive||'',b.html||'',b.cover||'',b.info||''])]);
+const fileText=()=>{const L=a=>a.map(x=>'  '+JSON.stringify(x)).join(',\n');return '{\n "categories": [\n'+L(data.categories)+'\n ],\n "books": [\n'+L(data.books)+'\n ]\n}\n'};
+const dirty=()=>norm(data)!==live;
+let kept=true;
+function bar(){
+  $('own').hidden=!owner;const d=owner&&dirty();$('bar').hidden=!(owner&&(editing||d));$('edit').setAttribute('aria-pressed',String(editing));$('edit').textContent=editing?'Τέλος':'Επεξεργασία';
+  $('addB').hidden=$('addC').hidden=!editing;$('undo').disabled=$('pub').disabled=!d;
+  $('state').textContent=!kept?'Ο browser δεν κρατά το πρόχειρο. Δημοσίευσε πριν κλείσεις τη σελίδα.':d?(base!==live?'Η δημοσιευμένη λίστα άλλαξε στο μεταξύ. Αν δημοσιεύσεις, θα την αντικαταστήσεις.':'Έχεις αλλαγές που δεν δημοσιεύτηκαν. Τις βλέπεις μόνο εσύ, σε αυτόν τον browser.'):'Δεν υπάρχουν αλλαγές για δημοσίευση.';
+}
+function changed(key){
+  if(dirty())kept=store.set(DRAFT,JSON.stringify({base,data}));else{store.del(DRAFT);kept=true;base=live}
+  if(only&&!data.categories.some(c=>c.id===only)){only='';history.replaceState(null,'',location.pathname)}
+  chips();draw();
+  if(key){const x=[...document.querySelectorAll('[data-k]')].find(e=>e.dataset.k===key);if(x)(x.disabled?x.parentNode.querySelector('button:not(:disabled)'):x)?.focus()}
+}
+function chips(){const cs=[...new Set(data.books.map(b=>b.class))];if(!cs.includes(cls))cls='';$('chips').textContent='';for(const c of ['',...cs]){const b=el('button','',c||'Όλες οι τάξεις');b.dataset.c=c;$('chips').append(b)}}
+function moveBook(b,to,k){const a=data.books,i=a.indexOf(b),j=a.indexOf(to);a.splice(i,1);a.splice(j,0,b);changed(k+j)}
+function moveCat(i,s){const a=data.categories,c=a[i];a.splice(i,1);a.splice(i+s,0,c);changed((s<0?'u':'d')+c.id)}
+const options=(id,vals)=>{$(id).textContent='';for(const v of new Set(vals.filter(Boolean))){const o=el('option');o.value=v;$(id).append(o)}};
+const arm=(id,text)=>{const b=$(id);b.dataset.sure='';b.textContent=text}; // η διαγραφή θέλει δεύτερο πάτημα
+const sure=id=>{const b=$(id);if(b.dataset.sure)return true;b.dataset.sure='1';b.textContent='Σίγουρα; Πάτησε ξανά';return false};
+let cur=null;
+function openBook(b,cat){
+  cur=b;$('bT').textContent=b?'Αλλαγή βιβλίου':'Νέο βιβλίο';$('bErr').textContent='';$('bDel').hidden=!b;arm('bDel','Διαγραφή');
+  $('bCat').textContent='';for(const c of data.categories){const o=el('option','',c.name);o.value=c.id;$('bCat').append(o)}
+  options('classes',data.books.map(x=>x.class));options('pubs',data.books.map(x=>x.publisher));
+  const v=b||{category:cat||only||data.categories[0].id,class:cls};
+  $('bCat').value=v.category;$('bClass').value=v.class||'';$('bPub').value=v.publisher||'';$('bTitle').value=v.title||'';$('bUrl').value=v.url||'';$('bInt').value=v.interactive||'';$('bHtml').value=v.html||'';$('bCover').value=v.cover||'';
+  $('dB').showModal();
+}
+const https=s=>{try{const u=new URL(s);return u.protocol==='https:'&&u.hostname.includes('.')?u.href:''}catch{return''}}; // κενό = άκυρη, το λέει η φόρμα
+$('fB').onsubmit=e=>{
+  e.preventDefault();const g=id=>$(id).value.trim(),bad=(id,t)=>{$('bErr').textContent=t;$(id).focus()};
+  if(!g('bClass'))return bad('bClass','Γράψε την τάξη.');if(!g('bTitle'))return bad('bTitle','Γράψε τον τίτλο.');if(!g('bUrl'))return bad('bUrl','Γράψε τη διεύθυνση του βιβλίου.');
+  for(const id of ['bUrl','bInt','bHtml','bCover'])if(g(id)&&!https(g(id)))return bad(id,'Η διεύθυνση πρέπει να είναι πλήρης και να αρχίζει με https://');
+  const n={...(cur||{}),category:g('bCat'),class:g('bClass'),title:g('bTitle')};
+  for(const [k,id] of [['publisher','bPub'],['url','bUrl'],['interactive','bInt'],['html','bHtml'],['cover','bCover']]){const v=g(id);if(v)n[k]=k==='publisher'||v===cur?.[k]?v:https(v);else delete n[k]}
+  let i;if(cur){i=data.books.indexOf(cur);data.books[i]=n}else i=data.books.push(n)-1;
+  if(cls&&cls!==n.class)cls='';$('q').value='';if(only&&only!==n.category){only='';history.replaceState(null,'',location.pathname)}
+  $('dB').close();changed('b'+i);
+};
+$('bDel').onclick=()=>{if(!sure('bDel'))return;data.books.splice(data.books.indexOf(cur),1);$('dB').close();changed()};
+function openCat(c){
+  cur=c;$('cT').textContent=c?'Αλλαγή κατηγορίας':'Νέα κατηγορία';$('cErr').textContent='';$('cName').value=c?.name||'';$('cNote').value=c?.note||'';
+  const n=c?data.books.filter(b=>b.category===c.id).length:0,last=data.categories.length<2;arm('cDel','Διαγραφή');$('cDel').hidden=!c;$('cDel').disabled=n>0||last;
+  $('cWhy').hidden=!c||!(n||last);$('cWhy').textContent=n?'Έχει '+n+(n===1?' βιβλίο':' βιβλία')+'. Για να διαγραφεί, βάλε τα πρώτα σε άλλη κατηγορία ή διάγραψέ τα.':'Είναι η μόνη κατηγορία και δεν διαγράφεται.';
+  $('dC').showModal();
+}
+const LAT={α:'a',β:'v',γ:'g',δ:'d',ε:'e',ζ:'z',η:'i',θ:'th',ι:'i',κ:'k',λ:'l',μ:'m',ν:'n',ξ:'x',ο:'o',π:'p',ρ:'r',σ:'s',ς:'s',τ:'t',υ:'y',φ:'f',χ:'ch',ψ:'ps',ω:'o'};
+const newId=name=>{const s=[...plain(name)].map(c=>LAT[c]??c).join('').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'katigoria';let r=s,i=2;while(data.categories.some(c=>c.id===r))r=s+'-'+i++;return r};
+$('fC').onsubmit=e=>{
+  e.preventDefault();const name=$('cName').value.trim(),note=$('cNote').value.trim();
+  if(!name||data.categories.some(c=>c!==cur&&plain(c.name)===plain(name))){$('cErr').textContent=name?'Υπάρχει ήδη κατηγορία με αυτό το όνομα.':'Γράψε το όνομα.';$('cName').focus();return}
+  let c=cur;if(!c){c={id:newId(name)};data.categories.push(c);only='';cls='';$('q').value='';if(location.hash)history.replaceState(null,'',location.pathname)}
+  c.name=name;if(note)c.note=note;else delete c.note; // το id δεν αλλάζει ποτέ, γιατί το έχουν τα link που στάλθηκαν
+  $('dC').close();changed('c'+c.id);
+};
+$('cDel').onclick=()=>{if(!sure('cDel'))return;data.categories.splice(data.categories.indexOf(cur),1);$('dC').close();changed()};
+document.querySelectorAll('[data-close]').forEach(b=>{b.onclick=()=>b.closest('dialog').close()});
+$('edit').onclick=()=>{if(data){editing=!editing;draw()}};
+$('addB').onclick=()=>openBook(null);$('addC').onclick=()=>openCat(null);
+$('undo').onclick=()=>$('dU').showModal();
+$('uYes').onclick=()=>{store.del(DRAFT);location.reload()};
+$('pub').onclick=()=>{$('pWarn').textContent=base!==live?'Προσοχή: η δημοσιευμένη λίστα άλλαξε αφού ξεκίνησες. Οι δικές σου αλλαγές θα σβήσουν τις νεότερες.':'';$('pCopy').textContent='Αντιγραφή λίστας';$('dP').showModal()};
+$('pCopy').onclick=async()=>{try{await navigator.clipboard.writeText(fileText());$('pCopy').textContent='Αντιγράφηκε'}catch(e){console.warn(e);$('pCopy').textContent='Δεν έγινε αντιγραφή. Κατέβασε το αρχείο.'}};
+$('pFile').onclick=()=>{const a=el('a'),u=URL.createObjectURL(new Blob([fileText()],{type:'application/json'}));a.href=u;a.download='books.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)};
+function start(){ // το πάνελ ανοίγει τη σελίδα με ?apo=panel· οι επισκέπτες δεν βλέπουν ούτε επιστροφή ούτε επεξεργασία
+  if(new URLSearchParams(location.search).get('apo')==='panel'){owner=true;store.set(OWNER,'1');history.replaceState(null,'',location.pathname+location.hash)}
+  owner=owner||store.get(OWNER)==='1';live=base=norm(data);const s=owner&&store.get(DRAFT);if(!s)return;
+  try{const d=JSON.parse(s);if(!Array.isArray(d.data.books)||!d.data.categories.length)throw new Error('Άκυρο πρόχειρο');if(norm(d.data)===live)store.del(DRAFT);else{data=d.data;base=d.base}}catch(e){console.error('Το πρόχειρο δεν διαβάστηκε',e)}
 }
 function route(){let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){console.warn(e)}only=data.categories.some(c=>c.id===h)?h:'';draw()}
 $('q').oninput=()=>{if(data)draw()};
@@ -126,7 +276,7 @@ addEventListener('hashchange',()=>{if(data)route()});
     const d=await r.json(),lost=d.books.filter(b=>!d.categories.some(c=>c.id===b.category));
     if(lost.length){console.error('Βιβλία με άγνωστη κατηγορία',lost);d.categories.push({id:'alla',name:'Χωρίς κατηγορία'});lost.forEach(b=>{b.category='alla'})}
     data=d;
-    for(const c of ['',...new Set(d.books.map(b=>b.class))]){const b=el('button','',c||'Όλες οι τάξεις');b.dataset.c=c;$('chips').append(b)}
+    start();chips();
     route();
   }catch(e){console.error(e);$('msg').textContent='Τα βιβλία δεν φορτώθηκαν. Άνοιξε ξανά τη σελίδα.'}
 })();
