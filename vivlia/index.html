@@ -41,12 +41,13 @@ h2{font-size:clamp(24px,3.4vw,32px)}
 .hd p{margin:6px 0 0}
 ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:26px 0}
 @media(min-width:700px){ul{grid-template-columns:repeat(auto-fill,180px)}}
-#cats li{display:flex;flex-direction:column}
+#cats li,#freq li{display:flex;flex-direction:column}
 .shelf{display:grid;place-items:end center;height:196px;border-bottom:9px solid var(--plank);padding:0 10px}
 .cov{display:block;border-radius:3px 6px 6px 3px;box-shadow:4px 0 0 #0000001a;transition:transform .15s;overflow:hidden;background:#fff}
 .shelf a{display:block;color:inherit;text-decoration:none}
 .shelf a:hover .cov{transform:translateY(-6px)}
 img.cov{max-height:184px;max-width:100%;height:auto;width:auto}
+#freq{background:var(--alt);border-bottom:2px solid var(--plank)}
 .draw{width:130px;height:180px;color:#fff;padding:12px 10px 10px 16px;display:flex;flex-direction:column;position:relative}
 .draw::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:#00000030}
 .draw b{font-size:22px;line-height:1}.draw big{font-size:54px;font-weight:800;line-height:1;margin-top:auto}
@@ -100,6 +101,7 @@ footer p{margin:0 0 6px;max-width:80ch}footer a{color:inherit}
 <div id="bar" hidden><div class="in"><p id="state" role="status"></p><button type="button" id="addB">Νέο βιβλίο</button><button type="button" id="addC">Νέα κατηγορία</button><button type="button" id="undo">Απόρριψη αλλαγών</button><button type="button" id="pub" class="pri">Δημοσίευση</button></div></div>
 <div id="only" hidden><div class="in"><span>Βλέπεις μόνο μία κατηγορία.</span><button id="all">Δες όλα τα βιβλία</button></div></div>
 <p id="msg" class="in" role="status">Φορτώνω τα βιβλία…</p>
+<section id="freq" aria-labelledby="fT" hidden><div class="in"><div class="hd"><div><h2 id="fT">Τα πιο συχνά</h2><p>Όσα άνοιξες περισσότερο τις τελευταίες 30 ημέρες, σε αυτή τη συσκευή.</p></div><button type="button" id="fClear">Καθαρισμός</button></div><ul id="fList"></ul></div></section>
 <main id="cats"></main>
 <footer><div class="in">
 <p>© 2026 <strong>Κωστής Χαλκιαδάκης</strong> για τη σελίδα. Δημιουργήθηκε με τη βοήθεια ΑΙ. Άδεια <a href="https://creativecommons.org/licenses/by/4.0/deed.el" target="_blank" rel="license noopener">Creative Commons Αναφορά Δημιουργού 4.0 Διεθνές (CC BY 4.0)</a>.</p>
@@ -156,7 +158,7 @@ let data=null,cls='',only='',live='',base='',owner=false,editing=false;
 function drawn(b){ // εξώφυλλο δικό μας: οι όροι της «Μελίσπης» δεν επιτρέπουν να αντιγράφουμε τα πραγματικά
   const c=el('span','cov draw'),w=String(b.class).split(' '),L=w[0].replace(/[^Α-Ω]/g,'');c.style.background=TINT[b.publisher]||'#1c3fa8';
   const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 -4 80 56');s.setAttribute('fill','none');s.setAttribute('stroke','#fff');s.setAttribute('stroke-width','4');s.innerHTML=ART[L]||'';
-  const w1=String(b.title).split(' ')[0];c.append(el('b','',w1.length<9?w1:'Φυσική'),s,el('big','',w[0]),el('i','',w.slice(1).join(' ')),el('small','',b.publisher||b.title));return c;
+  const w1=String(b.title).split(/[ ,]/)[0];c.append(el('b','',w1.length<9?w1:'Φυσική'),s,el('big','',w[0]),el('i','',w.slice(1).join(' ')),el('small','',b.publisher||b.title));return c;
 }
 function tool(t,label,key,fn,off){const x=el('button','',t);x.type='button';x.setAttribute('aria-label',label);x.dataset.k=key;x.disabled=!!off;x.onclick=fn;return x}
 function card(b,vis){
@@ -169,8 +171,26 @@ function card(b,vis){
   tx.append(go);
   if(editing){const e=el('div','ed'),i=vis.indexOf(b),k=data.books.indexOf(b);
     e.append(tool('Αλλαγή','Αλλαγή: '+nm,'b'+k,()=>openBook(b)),tool('←','Μετακίνηση νωρίτερα: '+nm,'l'+k,()=>moveBook(b,vis[i-1],'l'),i<1),tool('→','Μετακίνηση αργότερα: '+nm,'r'+k,()=>moveBook(b,vis[i+1],'r'),i>vis.length-2));tx.append(e)}
+  li.onclick=e=>{if(e.target.closest('a'))opened(b)};li.onauxclick=e=>{if(e.button===1&&e.target.closest('a'))opened(b)}; // και το μεσαίο κλικ ανοίγει το βιβλίο
   li.append(sh,tx);return li;
 }
+/* ---- Τα πιο συχνά: κρατάμε στο localStorage πότε ανοίχτηκε κάθε βιβλίο, {διεύθυνση:[χρόνοι]}, μόνο για 30 ημέρες ---- */
+const OPENS='vivlia-anoigmata',MONTH=30*864e5;
+function opens(){
+  let o={};try{o=JSON.parse(store.get(OPENS)||'{}')||{}}catch(e){console.warn('Τα ανοίγματα δεν διαβάστηκαν',e)}
+  const now=Date.now(),r={};for(const u in o){const t=Array.isArray(o[u])?o[u].filter(x=>x>now-MONTH&&x<=now):[];if(t.length)r[u]=t}return r;
+}
+function opened(b){const o=opens();(o[b.url]??=[]).push(Date.now());store.set(OPENS,JSON.stringify(o))}
+let freqNow='';
+function freq(){ // κρύβεται σε αναζήτηση, φίλτρο, μία κατηγορία και επεξεργασία, για να μη μπερδεύει τα αποτελέσματα
+  const o=opens(),off=editing||cls||only||$('q').value.trim(),seen=new Set();
+  const top=off?[]:data.books.filter(b=>o[b.url]&&!seen.has(b.url)&&seen.add(b.url)).sort((a,b)=>o[b.url].length-o[a.url].length||Math.max(...o[b.url])-Math.max(...o[a.url])).slice(0,3);
+  const key=JSON.stringify(top);$('freq').hidden=!top.length;if(key===freqNow)return;freqNow=key;$('fList').textContent='';
+  for(const b of top){const li=card(b,top);li.querySelector('.tx p').after(el('p','',data.categories.find(c=>c.id===b.category)?.name));$('fList').append(li)}
+}
+$('fClear').onclick=()=>{store.del(OPENS);freq();$('q').focus()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&data)freq()}); // ενημερώνεται όταν γυρίζεις από το βιβλίο
+addEventListener('pageshow',e=>{if(e.persisted&&data)freq()});
 function draw(){
   const q=plain($('q').value.trim()).split(/\s+/).filter(Boolean),box=$('cats');box.textContent='';let n=0,shown=0;
   for(const c of data.categories){
@@ -188,7 +208,7 @@ function draw(){
     bs.forEach(b=>ul.append(card(b,bs)));w.append(hd,ul);if(!bs.length)w.append(el('p','','Δεν έχει ακόμη βιβλία. Οι επισκέπτες δεν τη βλέπουν.'));s.append(w);box.append(s);
   }
   $('only').hidden=!only;$('msg').hidden=shown>0;if(!shown)$('msg').textContent='Δεν βρέθηκε βιβλίο με αυτά τα κριτήρια.';
-  bar();
+  bar();freq();
   for(const b of $('chips').children)b.setAttribute('aria-pressed',String(b.dataset.c===cls));
 }
 /* ---- Επεξεργασία: οι αλλαγές μένουν ως πρόχειρο σε αυτόν τον browser, μέχρι να μπουν στο books.json στο GitHub ---- */
